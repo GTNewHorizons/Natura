@@ -1,5 +1,6 @@
 package mods.natura.blocks.crops;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockVine;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.Entity;
@@ -45,6 +46,20 @@ public class ThornVines extends BlockVine {
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister iconRegister) {
         this.blockIcon = iconRegister.registerIcon("natura:thornvine");
+    }
+
+    @Override
+    public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
+        if (world.isRemote || canPlaceBlockOnSide(world, x, y, z, 1)) {
+            return;
+        }
+
+        int previousMeta = world.getBlockMetadata(x, y, z);
+        super.onNeighborBlockChange(world, x, y, z, neighbor);
+        if (world.getBlock(x, y, z) == this && world.getBlockMetadata(x, y, z) != previousMeta
+                && world.getBlock(x, y - 1, z) == this) {
+            onNeighborBlockChange(world, x, y - 1, z, this);
+        }
     }
 
     @Override
