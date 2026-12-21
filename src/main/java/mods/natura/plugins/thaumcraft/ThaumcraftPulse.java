@@ -17,35 +17,41 @@ import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 
-@Pulse(id = "Natura Thaumcraft Compatibility", modsRequired = ThaumcraftPulse.modId)
+@Pulse(id = "Natura Thaumcraft Compatibility", modsRequired = Mods.ModIDs.THAUMCRAFT)
 public class ThaumcraftPulse {
-
-    public static final String modId = "Thaumcraft";
 
     @Handler
     public void init(FMLInitializationEvent evt) {
         if (PHNatura.enableBerryBushes) {
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 12));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 12));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 13));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 13));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 14));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 14));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 15));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 15));
         }
         if (PHNatura.enableNetherBerryBushes) {
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 12));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 13));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 14));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 15));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 12));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 13));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 14));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 15));
         }
-        FMLInterModComms.sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.crops, 1, 8));
-        FMLInterModComms.sendMessage("Thaumcraft", "harvestStandardCrop", new ItemStack(NContent.crops, 1, 3));
+        FMLInterModComms.sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.crops, 1, 8));
+        FMLInterModComms.sendMessage(Mods.THAUMCRAFT.ID, "harvestStandardCrop", new ItemStack(NContent.crops, 1, 3));
     }
 
     @Handler
@@ -156,7 +162,7 @@ public class ThaumcraftPulse {
             ThaumcraftApi.registerObjectTag(
                     new ItemStack(NContent.bowlStew, 0, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
                     glowStewTag);
-            if (!Mods.DREAMCRAFT) {
+            if (!Mods.DREAMCRAFT.isModLoaded()) {
                 for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
                     if (BowlEmpty.textureNames[i].isEmpty()) continue;
                     ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);

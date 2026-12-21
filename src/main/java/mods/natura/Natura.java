@@ -50,6 +50,7 @@ import mods.natura.common.NaturaTab;
 import mods.natura.common.PHNatura;
 import mods.natura.dimension.NetheriteWorldProvider;
 import mods.natura.gui.NGuiHandler;
+import mods.natura.plugins.Mods;
 import mods.natura.plugins.PluginController;
 import mods.natura.worldgen.BaseCloudWorldgen;
 import mods.natura.worldgen.BaseCropWorldgen;
@@ -58,27 +59,26 @@ import mods.natura.worldgen.retro.TickHandlerWorld;
 import mods.natura.worldgen.retro.WorldHandler;
 
 @Mod(
-        modid = "Natura",
+        modid = Mods.ModIDs.NATURA,
         name = "Natura",
         version = "GRADLETOKEN_VERSION",
         acceptedMinecraftVersions = "[1.7.10]",
-        dependencies = "required-after:Mantle;after:TConstruct")
+        dependencies = "required-after:" + Mods.ModIDs.MANTLE + ";after:" + Mods.ModIDs.TINKERS_CONSTRUCT)
 public class Natura {
 
     /* Proxies for sides, used for graphics processing */
     @SidedProxy(clientSide = "mods.natura.client.NProxyClient", serverSide = "mods.natura.common.NProxyCommon")
     public static NProxyCommon proxy;
 
-    public static final String modID = "Natura";
     /* Instance of this mod, used for grabbing prototype fields */
-    @Instance(modID)
+    @Instance(Mods.ModIDs.NATURA)
     public static Natura instance;
 
     public static Material cloud = new CloudMaterial();
 
-    public static Logger logger = LogManager.getLogger(modID);
+    public static Logger logger = LogManager.getLogger(Mods.NATURA.ID);
 
-    public static final PulseManager pulsar = new PulseManager(modID, "Natura-Dynamic");
+    public static final PulseManager pulsar = new PulseManager(Mods.NATURA.ID, "Natura-Dynamic");
 
     @EventHandler
     public void preInit(FMLPreInitializationEvent evt) {

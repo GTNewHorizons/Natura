@@ -11,16 +11,15 @@ import cpw.mods.fml.common.registry.GameData;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.common.NContent;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura TreeCapitator Compatibility", modsRequired = TreeCapitatorPulse.modId)
+@Pulse(id = "Natura TreeCapitator Compatibility", modsRequired = Mods.ModIDs.TREECAPITATOR)
 public class TreeCapitatorPulse {
-
-    public static final String modId = "Treecapitator";
 
     @Handler
     public void init(FMLInitializationEvent evt) {
         NBTTagCompound tpModCfg = new NBTTagCompound();
-        tpModCfg.setString("modID", "Natura");
+        tpModCfg.setString("modID", Mods.NATURA.ID);
         tpModCfg.setString(
                 "axeIDList",
                 String.format(
@@ -200,7 +199,7 @@ public class TreeCapitatorPulse {
 
         tpModCfg.setTag("trees", treeList);
 
-        FMLInterModComms.sendMessage(modId, "ThirdPartyModConfig", tpModCfg);
+        FMLInterModComms.sendMessage(Mods.TREECAPITATOR.ID, "ThirdPartyModConfig", tpModCfg);
     }
 
     public static String getUniqueName(Block block) {

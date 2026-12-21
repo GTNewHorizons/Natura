@@ -28,7 +28,7 @@ public class PHNatura {
         Natura.retrogen = config.get("Retrogen", "Retroactive Generation", false).getBoolean(false);
 
         boolean BoP = false;
-        if (Mods.BIOMES_O_PLENTY) {
+        if (Mods.BIOMES_O_PLENTY.isModLoaded()) {
             BoP = true;
         }
 

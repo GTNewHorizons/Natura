@@ -52,7 +52,7 @@ public class BowlStew extends ItemFood {
     public IIcon getIcon(ItemStack stack, int renderPass) {
         if (renderPass == 0) {
             int stackDamage = stack.getItemDamage() % VARIANTS_PER_STEW;
-            if (stackDamage == 0 || Mods.DREAMCRAFT) return Items.bowl.getIconFromDamage(0);
+            if (stackDamage == 0 || Mods.DREAMCRAFT.isModLoaded()) return Items.bowl.getIconFromDamage(0);
             return NContent.bowlEmpty.getIconFromDamage(stack.getItemDamage() % VARIANTS_PER_STEW - 1);
         } else return icons[stack.getItemDamage() / VARIANTS_PER_STEW];
     }
@@ -75,7 +75,7 @@ public class BowlStew extends ItemFood {
         if (!player.capabilities.isCreativeMode) {
             --stack.stackSize;
             if (stack.stackSize <= 0) {
-                final int stackDamage = Mods.DREAMCRAFT ? 0 : stack.getItemDamage() % VARIANTS_PER_STEW;
+                final int stackDamage = Mods.DREAMCRAFT.isModLoaded() ? 0 : stack.getItemDamage() % VARIANTS_PER_STEW;
                 if (stackDamage == 0) return new ItemStack(Items.bowl);
 
                 return new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
@@ -83,7 +83,7 @@ public class BowlStew extends ItemFood {
 
             ItemStack returnStack = new ItemStack(Items.bowl);
             int stackDamage = stack.getItemDamage() % VARIANTS_PER_STEW;
-            if (stackDamage != 0 && !Mods.DREAMCRAFT)
+            if (stackDamage != 0 && !Mods.DREAMCRAFT.isModLoaded())
                 returnStack = new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
 
             player.inventory.addItemStackToInventory(returnStack);
@@ -126,7 +126,7 @@ public class BowlStew extends ItemFood {
     public void getSubItems(Item par1, CreativeTabs par2CreativeTabs, List par3List) {
         for (int stewType = 0; stewType < textureNames.length; stewType++) {
             if (stewType != MUSHROOM_STEW) par3List.add(new ItemStack(par1, 1, getVanillaBowlStewMeta(stewType)));
-            if (Mods.DREAMCRAFT) continue;
+            if (Mods.DREAMCRAFT.isModLoaded()) continue;
             for (int woodBowlMeta = 0; woodBowlMeta < BowlEmpty.textureNames.length; woodBowlMeta++) {
                 if (!BowlEmpty.textureNames[woodBowlMeta].isEmpty())
                     par3List.add(new ItemStack(par1, 1, getWoodBowlStewMeta(stewType, woodBowlMeta)));

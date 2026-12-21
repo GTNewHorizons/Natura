@@ -5,15 +5,15 @@ import cpw.mods.fml.common.event.FMLInterModComms;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura Waila Compatibility", modsRequired = WailaPulse.modId)
+@Pulse(id = "Natura Waila Compatibility", modsRequired = Mods.ModIDs.WAILA)
 public class WailaPulse {
-
-    public static final String modId = "Waila";
 
     @Handler
     public void init(FMLInitializationEvent evt) {
         Natura.logger.info("Waila detected.");
-        FMLInterModComms.sendMessage(modId, "register", "mods.natura.plugins.waila.WailaRegistrar.wailaCallback");
+        FMLInterModComms
+                .sendMessage(Mods.WAILA.ID, "register", "mods.natura.plugins.waila.WailaRegistrar.wailaCallback");
     }
 }

@@ -779,7 +779,7 @@ public class NContent implements IFuelHandler {
         GameRegistry.registerItem(potashApple, "Natura.netherfood");
         bowlStew = new BowlStew().setUnlocalizedName("natura.stewbowl");
         GameRegistry.registerItem(bowlStew, "natura.stewbowl");
-        if (!Mods.DREAMCRAFT) {
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
             bowlEmpty = new BowlEmpty().setUnlocalizedName("natura.emptybowl");
             GameRegistry.registerItem(bowlEmpty, "natura.emptybowl");
         }
@@ -1062,7 +1062,7 @@ public class NContent implements IFuelHandler {
         // Clouds
         GameRegistry.addRecipe(stackSingleCharcoal, "ccc", "ccc", "ccc", 'c', new ItemStack(cloud, 1, 2));
         GameRegistry.addRecipe(new ItemStack(plantItem, 1, 4), "cc", "cc", 'c', new ItemStack(cloud, 1, 3));
-        if (!Mods.DREAMCRAFT) {
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
             GameRegistry.addRecipe(
                     new ShapedOreRecipe(new ItemStack(Items.gunpowder, 1, 0), "cc", "cc", 'c', "dustSulfur"));
         }
@@ -1459,7 +1459,7 @@ public class NContent implements IFuelHandler {
                         new ItemStack(glowshroom, 1, 1),
                         new ItemStack(glowshroom, 1, 2),
                         new ItemStack(Items.bowl)));
-        if (!Mods.DREAMCRAFT) {
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
             for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
                 if (!(BowlEmpty.textureNames[i].equals(""))) {
                     final ItemStack woodBowl = new ItemStack(bowlEmpty, 1, i);
@@ -1787,7 +1787,7 @@ public class NContent implements IFuelHandler {
 
         // Wooden Planks
 
-        if (!Mods.EXTRA_TIC) {
+        if (!Mods.EXTRA_TIC.isModLoaded()) {
             // Wooden Planks
             for (int i = 0; i < Planks.textureNames.length; i++) {
                 OreDictionary.registerOre("plankWood", new ItemStack(planks, 1, i));
@@ -1968,7 +1968,7 @@ public class NContent implements IFuelHandler {
         }
 
         // Nether items
-        if (!Mods.DREAMCRAFT) {
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
             for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
                 if (!BowlEmpty.textureNames[i].isEmpty())
                     OreDictionary.registerOre("bowlWood", new ItemStack(bowlEmpty, 1, i));

@@ -48,7 +48,7 @@ public class PlantItem extends NCraftingItem {
                 list.add(StatCollector.translateToLocal("tooltip.cotton"));
                 break;
             case 4:
-                if (!Mods.DREAMCRAFT) {
+                if (!Mods.DREAMCRAFT.isModLoaded()) {
                     list.add(StatCollector.translateToLocal("tooltip.sulfur"));
                 }
                 break;

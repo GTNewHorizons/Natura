@@ -3,11 +3,10 @@ package mods.natura.plugins.imc;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura Forestry Compatibility", modsRequired = ForestryPulse.modId)
+@Pulse(id = "Natura Forestry Compatibility", modsRequired = Mods.ModIDs.FORESTRY)
 public class ForestryPulse {
-
-    public static final String modId = "Forestry";
 
     @Handler
     public void init(FMLInitializationEvent evt) {

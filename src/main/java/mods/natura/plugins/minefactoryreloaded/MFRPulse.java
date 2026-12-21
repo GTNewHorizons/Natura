@@ -4,11 +4,10 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura MFR Compatibility", modsRequired = MFRPulse.modId)
+@Pulse(id = "Natura MFR Compatibility", modsRequired = Mods.ModIDs.MINE_FACTORY_RELOADED)
 public class MFRPulse {
-
-    public static final String modId = "MineFactoryReloaded";
 
     @Handler
     public void init(FMLInitializationEvent evt) {

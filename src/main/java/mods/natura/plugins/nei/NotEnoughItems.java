@@ -35,7 +35,7 @@ public class NotEnoughItems {
                 API.hideItem(new ItemStack(NContent.bloodDoor));
                 API.hideItem(new ItemStack(NContent.redwoodBarkDoor));
             }
-            if (!Mods.DREAMCRAFT && HAS_COLLAPSIBLE_GROUPS) registerCollapsibleGroups();
+            if (!Mods.DREAMCRAFT.isModLoaded() && HAS_COLLAPSIBLE_GROUPS) registerCollapsibleGroups();
         }
     }
 
