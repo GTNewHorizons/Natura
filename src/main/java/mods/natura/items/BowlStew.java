@@ -125,7 +125,7 @@ public class BowlStew extends ItemFood {
     @Override
     public void getSubItems(Item par1, CreativeTabs par2CreativeTabs, List par3List) {
         for (int stewType = 0; stewType < textureNames.length; stewType++) {
-            par3List.add(new ItemStack(par1, 1, getVanillaBowlStewMeta(stewType)));
+            if (stewType != MUSHROOM_STEW) par3List.add(new ItemStack(par1, 1, getVanillaBowlStewMeta(stewType)));
             if (Mods.DREAMCRAFT) continue;
             for (int woodBowlMeta = 0; woodBowlMeta < BowlEmpty.textureNames.length; woodBowlMeta++) {
                 if (!BowlEmpty.textureNames[woodBowlMeta].isEmpty())

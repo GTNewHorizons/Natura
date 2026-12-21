@@ -1452,12 +1452,6 @@ public class NContent implements IFuelHandler {
         }
 
         // Nether items
-        addShapelessRecipeFirst(
-                recipes,
-                new ItemStack(bowlStew, 1, BowlStew.getVanillaBowlStewMeta(BowlStew.MUSHROOM_STEW)),
-                new ItemStack(Blocks.brown_mushroom),
-                new ItemStack(Blocks.red_mushroom),
-                new ItemStack(Items.bowl));
         GameRegistry.addRecipe(
                 new ShapelessOreRecipe(
                         new ItemStack(bowlStew, 1, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
