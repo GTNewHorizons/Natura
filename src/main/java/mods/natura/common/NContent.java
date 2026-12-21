@@ -1487,19 +1487,19 @@ public class NContent implements IFuelHandler {
                     GameRegistry.addRecipe(
                             new ShapelessOreRecipe(
                                     woodBowlMushroomStew,
-                                    woodBowl,
                                     new ItemStack(Blocks.brown_mushroom),
-                                    new ItemStack(Blocks.red_mushroom)));
+                                    new ItemStack(Blocks.red_mushroom),
+                                    woodBowl));
                     GameRegistry.addRecipe(
                             new ShapelessOreRecipe(
                                     new ItemStack(
                                             bowlStew,
                                             1,
                                             BowlStew.getWoodBowlStewMeta(BowlStew.GLOWSHROOM_STEW, i)),
-                                    woodBowl,
                                     new ItemStack(glowshroom, 1, 0),
                                     new ItemStack(glowshroom, 1, 1),
-                                    new ItemStack(glowshroom, 1, 2)));
+                                    new ItemStack(glowshroom, 1, 2),
+                                    woodBowl));
                 }
             }
         }
