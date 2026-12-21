@@ -10,6 +10,7 @@ import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
 import mods.natura.common.NContent;
 import mods.natura.common.PHNatura;
+import mods.natura.plugins.Mods;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
@@ -147,10 +148,15 @@ public class ThaumcraftPulse {
             glowStewTag.add(Aspect.LIFE, 4);
             glowStewTag.add(Aspect.LIGHT, 4);
 
-            for (int i = 0; i < 13; i++) {
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i), bowlStewTag);
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i + 13), glowStewTag);
+            if (Mods.DREAMCRAFT) {
+                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, 0), bowlStewTag);
+                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, 14), glowStewTag);
+            } else {
+                for (int i = 0; i < 13; i++) {
+                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);
+                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i), bowlStewTag);
+                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i + 13), glowStewTag);
+                }
             }
 
             // Register other overworld saplings

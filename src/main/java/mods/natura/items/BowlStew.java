@@ -18,6 +18,7 @@ import net.minecraft.world.World;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.natura.common.NContent;
+import mods.natura.plugins.Mods;
 
 public class BowlStew extends ItemFood {
 
@@ -38,7 +39,7 @@ public class BowlStew extends ItemFood {
     public IIcon getIcon(ItemStack stack, int renderPass) {
         if (renderPass == 0) {
             int stackDamage = stack.getItemDamage() % 14;
-            if (stackDamage == 0) return Items.bowl.getIconFromDamage(0);
+            if (stackDamage == 0 || Mods.DREAMCRAFT) return Items.bowl.getIconFromDamage(0);
             return NContent.bowlEmpty.getIconFromDamage(stack.getItemDamage() % 14 - 1);
         } else return icons[stack.getItemDamage() / 14];
     }
@@ -48,7 +49,7 @@ public class BowlStew extends ItemFood {
     public void registerIcons(IIconRegister iconRegister) {
         this.icons = new IIcon[textureNames.length];
         for (int i = 0; i < BowlStew.textureNames.length; ++i) {
-            if (!textureNames[i].equals(""))
+            if (!textureNames[i].isEmpty())
                 this.icons[i] = iconRegister.registerIcon("natura:stew_" + textureNames[i]);
         }
     }
@@ -62,7 +63,7 @@ public class BowlStew extends ItemFood {
         if (!player.capabilities.isCreativeMode) {
             --stack.stackSize;
             if (stack.stackSize <= 0) {
-                int stackDamage = stack.getItemDamage() % 14;
+                final int stackDamage = Mods.DREAMCRAFT ? 0 : stack.getItemDamage() % 14;
                 if (stackDamage == 0) return new ItemStack(Items.bowl);
 
                 return new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
@@ -70,7 +71,8 @@ public class BowlStew extends ItemFood {
 
             ItemStack returnStack = new ItemStack(Items.bowl);
             int stackDamage = stack.getItemDamage() % 14;
-            if (stackDamage != 0) returnStack = new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
+            if (stackDamage != 0 && !Mods.DREAMCRAFT)
+                returnStack = new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
 
             player.inventory.addItemStackToInventory(returnStack);
         }
