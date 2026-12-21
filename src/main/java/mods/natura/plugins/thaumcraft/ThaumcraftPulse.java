@@ -10,6 +10,8 @@ import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
 import mods.natura.common.NContent;
 import mods.natura.common.PHNatura;
+import mods.natura.items.BowlEmpty;
+import mods.natura.items.BowlStew;
 import mods.natura.plugins.Mods;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
@@ -148,14 +150,28 @@ public class ThaumcraftPulse {
             glowStewTag.add(Aspect.LIFE, 4);
             glowStewTag.add(Aspect.LIGHT, 4);
 
-            if (Mods.DREAMCRAFT) {
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, 0), bowlStewTag);
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, 14), glowStewTag);
-            } else {
-                for (int i = 0; i < 13; i++) {
+            ThaumcraftApi.registerObjectTag(
+                    new ItemStack(NContent.bowlStew, 0, BowlStew.getVanillaBowlStewMeta(BowlStew.MUSHROOM_STEW)),
+                    bowlStewTag);
+            ThaumcraftApi.registerObjectTag(
+                    new ItemStack(NContent.bowlStew, 0, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
+                    glowStewTag);
+            if (!Mods.DREAMCRAFT) {
+                for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
+                    if (BowlEmpty.textureNames[i].isEmpty()) continue;
                     ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);
-                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i), bowlStewTag);
-                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i + 13), glowStewTag);
+                    ThaumcraftApi.registerObjectTag(
+                            new ItemStack(
+                                    NContent.bowlStew,
+                                    0,
+                                    BowlStew.getWoodBowlStewMeta(BowlStew.MUSHROOM_STEW, i)),
+                            bowlStewTag);
+                    ThaumcraftApi.registerObjectTag(
+                            new ItemStack(
+                                    NContent.bowlStew,
+                                    0,
+                                    BowlStew.getWoodBowlStewMeta(BowlStew.GLOWSHROOM_STEW, i)),
+                            glowStewTag);
                 }
             }
 

@@ -22,11 +22,24 @@ import mods.natura.plugins.Mods;
 
 public class BowlStew extends ItemFood {
 
+    public static final int MUSHROOM_STEW = 0;
+    public static final int GLOWSHROOM_STEW = 1;
+    public static final int VARIANTS_PER_STEW = 14;
+
     IIcon[] icons;
     public static String[] textureNames = new String[] { "mushroom", "glowshroom" };
 
     public BowlStew() {
         super(6, 0.6f, false);
+        setHasSubtypes(true);
+    }
+
+    public static int getVanillaBowlStewMeta(int stewType) {
+        return stewType * VARIANTS_PER_STEW;
+    }
+
+    public static int getWoodBowlStewMeta(int stewType, int woodBowlMeta) {
+        return stewType * VARIANTS_PER_STEW + woodBowlMeta + 1;
     }
 
     @SideOnly(Side.CLIENT)
@@ -38,10 +51,10 @@ public class BowlStew extends ItemFood {
     @Override
     public IIcon getIcon(ItemStack stack, int renderPass) {
         if (renderPass == 0) {
-            int stackDamage = stack.getItemDamage() % 14;
+            int stackDamage = stack.getItemDamage() % VARIANTS_PER_STEW;
             if (stackDamage == 0 || Mods.DREAMCRAFT) return Items.bowl.getIconFromDamage(0);
-            return NContent.bowlEmpty.getIconFromDamage(stack.getItemDamage() % 14 - 1);
-        } else return icons[stack.getItemDamage() / 14];
+            return NContent.bowlEmpty.getIconFromDamage(stack.getItemDamage() % VARIANTS_PER_STEW - 1);
+        } else return icons[stack.getItemDamage() / VARIANTS_PER_STEW];
     }
 
     @SideOnly(Side.CLIENT)
@@ -49,8 +62,7 @@ public class BowlStew extends ItemFood {
     public void registerIcons(IIconRegister iconRegister) {
         this.icons = new IIcon[textureNames.length];
         for (int i = 0; i < BowlStew.textureNames.length; ++i) {
-            if (!textureNames[i].isEmpty())
-                this.icons[i] = iconRegister.registerIcon("natura:stew_" + textureNames[i]);
+            if (!textureNames[i].isEmpty()) this.icons[i] = iconRegister.registerIcon("natura:stew_" + textureNames[i]);
         }
     }
 
@@ -63,14 +75,14 @@ public class BowlStew extends ItemFood {
         if (!player.capabilities.isCreativeMode) {
             --stack.stackSize;
             if (stack.stackSize <= 0) {
-                final int stackDamage = Mods.DREAMCRAFT ? 0 : stack.getItemDamage() % 14;
+                final int stackDamage = Mods.DREAMCRAFT ? 0 : stack.getItemDamage() % VARIANTS_PER_STEW;
                 if (stackDamage == 0) return new ItemStack(Items.bowl);
 
                 return new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
             }
 
             ItemStack returnStack = new ItemStack(Items.bowl);
-            int stackDamage = stack.getItemDamage() % 14;
+            int stackDamage = stack.getItemDamage() % VARIANTS_PER_STEW;
             if (stackDamage != 0 && !Mods.DREAMCRAFT)
                 returnStack = new ItemStack(NContent.bowlEmpty, 1, stackDamage - 1);
 
@@ -82,7 +94,7 @@ public class BowlStew extends ItemFood {
 
     @Override
     protected void onFoodEaten(ItemStack stack, World world, EntityPlayer player) {
-        if (!world.isRemote && stack.getItemDamage() / 14 == 1) {
+        if (!world.isRemote && stack.getItemDamage() / VARIANTS_PER_STEW == GLOWSHROOM_STEW) {
             int duration = 0;
             PotionEffect potion;
 
@@ -105,15 +117,20 @@ public class BowlStew extends ItemFood {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        int arr = MathHelper.clamp_int(stack.getItemDamage() / 14, 0, textureNames.length);
+        int arr = MathHelper.clamp_int(stack.getItemDamage() / VARIANTS_PER_STEW, 0, textureNames.length);
         return "item.bowl." + textureNames[arr];
     }
 
     @SideOnly(Side.CLIENT)
     @Override
     public void getSubItems(Item par1, CreativeTabs par2CreativeTabs, List par3List) {
-        for (int iter = 1; iter < textureNames.length; iter++) {
-            par3List.add(new ItemStack(par1, 1, iter * 14));
+        for (int stewType = 0; stewType < textureNames.length; stewType++) {
+            par3List.add(new ItemStack(par1, 1, getVanillaBowlStewMeta(stewType)));
+            if (Mods.DREAMCRAFT) continue;
+            for (int woodBowlMeta = 0; woodBowlMeta < BowlEmpty.textureNames.length; woodBowlMeta++) {
+                if (!BowlEmpty.textureNames[woodBowlMeta].isEmpty())
+                    par3List.add(new ItemStack(par1, 1, getWoodBowlStewMeta(stewType, woodBowlMeta)));
+            }
         }
     }
 }

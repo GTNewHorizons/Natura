@@ -13,5 +13,5 @@ dependencies {
         strictly("[0.11.34,)")
     }
 
-    devOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.110-GTNH:dev")
+    devOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.9.35-GTNH:dev")
 }

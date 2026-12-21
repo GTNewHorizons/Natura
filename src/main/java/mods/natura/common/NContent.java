@@ -1454,23 +1454,29 @@ public class NContent implements IFuelHandler {
         // Nether items
         addShapelessRecipeFirst(
                 recipes,
-                new ItemStack(bowlStew, 1, 0),
+                new ItemStack(bowlStew, 1, BowlStew.getVanillaBowlStewMeta(BowlStew.MUSHROOM_STEW)),
                 new ItemStack(Blocks.brown_mushroom),
                 new ItemStack(Blocks.red_mushroom),
                 new ItemStack(Items.bowl));
         GameRegistry.addRecipe(
                 new ShapelessOreRecipe(
-                        new ItemStack(bowlStew, 1, 14),
+                        new ItemStack(bowlStew, 1, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
                         new ItemStack(glowshroom, 1, 0),
                         new ItemStack(glowshroom, 1, 1),
                         new ItemStack(glowshroom, 1, 2),
-                        "bowlWood"));
+                        new ItemStack(Items.bowl)));
         if (!Mods.DREAMCRAFT) {
             for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
                 if (!(BowlEmpty.textureNames[i].equals(""))) {
+                    final ItemStack woodBowl = new ItemStack(bowlEmpty, 1, i);
+                    final ItemStack woodBowlMushroomStew = new ItemStack(
+                            bowlStew,
+                            1,
+                            BowlStew.getWoodBowlStewMeta(BowlStew.MUSHROOM_STEW, i));
                     if (FluidRegistry.isFluidRegistered("mushroomsoup")) FluidContainerRegistry.registerFluidContainer(
                             FluidRegistry.getFluid("mushroomsoup"),
-                            new ItemStack(this.bowlStew, 1, i));
+                            woodBowlMushroomStew,
+                            woodBowl);
                     addShapedRecipeFirst(
                             recipes,
                             new ItemStack(bowlEmpty, 4, i),
@@ -1480,14 +1486,17 @@ public class NContent implements IFuelHandler {
                             new ItemStack(planks, 1, i));
                     GameRegistry.addRecipe(
                             new ShapelessOreRecipe(
-                                    new ItemStack(bowlStew, 1, i + 1),
-                                    "bowlWood",
+                                    woodBowlMushroomStew,
+                                    woodBowl,
                                     new ItemStack(Blocks.brown_mushroom),
-                                    new ItemStack(Blocks.red_mushroom_block)));
+                                    new ItemStack(Blocks.red_mushroom)));
                     GameRegistry.addRecipe(
                             new ShapelessOreRecipe(
-                                    new ItemStack(bowlStew, 1, i + 15),
-                                    "bowlWood",
+                                    new ItemStack(
+                                            bowlStew,
+                                            1,
+                                            BowlStew.getWoodBowlStewMeta(BowlStew.GLOWSHROOM_STEW, i)),
+                                    woodBowl,
                                     new ItemStack(glowshroom, 1, 0),
                                     new ItemStack(glowshroom, 1, 1),
                                     new ItemStack(glowshroom, 1, 2)));
@@ -1966,7 +1975,10 @@ public class NContent implements IFuelHandler {
 
         // Nether items
         if (!Mods.DREAMCRAFT) {
-            OreDictionary.registerOre("bowlWood", new ItemStack(bowlEmpty, 1, 0));
+            for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
+                if (!BowlEmpty.textureNames[i].isEmpty())
+                    OreDictionary.registerOre("bowlWood", new ItemStack(bowlEmpty, 1, i));
+            }
         }
     }
 
