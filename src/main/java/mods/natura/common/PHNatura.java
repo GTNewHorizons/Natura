@@ -4,8 +4,8 @@ import java.io.File;
 
 import net.minecraftforge.common.config.Configuration;
 
-import cpw.mods.fml.common.Loader;
 import mods.natura.Natura;
+import mods.natura.plugins.Mods;
 
 public class PHNatura {
 
@@ -28,7 +28,7 @@ public class PHNatura {
         Natura.retrogen = config.get("Retrogen", "Retroactive Generation", false).getBoolean(false);
 
         boolean BoP = false;
-        if (Loader.isModLoaded("BiomesOPlenty")) {
+        if (Mods.BIOMES_O_PLENTY) {
             BoP = true;
         }
 

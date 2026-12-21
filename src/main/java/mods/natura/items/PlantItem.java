@@ -8,12 +8,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.natura.common.NCraftingItem;
 import mods.natura.common.NaturaTab;
 import mods.natura.common.PHNatura;
+import mods.natura.plugins.Mods;
 
 public class PlantItem extends NCraftingItem {
 
@@ -48,7 +48,7 @@ public class PlantItem extends NCraftingItem {
                 list.add(StatCollector.translateToLocal("tooltip.cotton"));
                 break;
             case 4:
-                if (!Loader.isModLoaded("dreamcraft")) {
+                if (!Mods.DREAMCRAFT) {
                     list.add(StatCollector.translateToLocal("tooltip.sulfur"));
                 }
                 break;

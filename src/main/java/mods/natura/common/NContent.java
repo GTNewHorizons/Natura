@@ -31,7 +31,6 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.IFuelHandler;
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import mods.natura.Natura;
@@ -139,6 +138,7 @@ import mods.natura.items.tools.NaturaKama;
 import mods.natura.items.tools.NaturaPickaxe;
 import mods.natura.items.tools.NaturaShovel;
 import mods.natura.items.tools.NaturaSword;
+import mods.natura.plugins.Mods;
 import mods.natura.util.DispenserBehaviorSpawnEgg;
 import tconstruct.library.crafting.PatternBuilder;
 
@@ -1060,7 +1060,7 @@ public class NContent implements IFuelHandler {
         // Clouds
         GameRegistry.addRecipe(stackSingleCharcoal, "ccc", "ccc", "ccc", 'c', new ItemStack(cloud, 1, 2));
         GameRegistry.addRecipe(new ItemStack(plantItem, 1, 4), "cc", "cc", 'c', new ItemStack(cloud, 1, 3));
-        if (!Loader.isModLoaded("dreamcraft")) {
+        if (!Mods.DREAMCRAFT) {
             GameRegistry.addRecipe(
                     new ShapedOreRecipe(new ItemStack(Items.gunpowder, 1, 0), "cc", "cc", 'c', "dustSulfur"));
         }
@@ -1780,7 +1780,7 @@ public class NContent implements IFuelHandler {
 
         // Wooden Planks
 
-        if (!Loader.isModLoaded("ExtraTiC")) {
+        if (!Mods.EXTRA_TIC) {
             // Wooden Planks
             for (int i = 0; i < Planks.textureNames.length; i++) {
                 OreDictionary.registerOre("plankWood", new ItemStack(planks, 1, i));
