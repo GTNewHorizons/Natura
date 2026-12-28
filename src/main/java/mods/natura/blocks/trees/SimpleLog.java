@@ -2,6 +2,7 @@ package mods.natura.blocks.trees;
 
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
@@ -9,6 +10,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import cpw.mods.fml.relauncher.Side;
@@ -41,6 +43,31 @@ public class SimpleLog extends Planks {
     @Override
     public boolean isWood(IBlockAccess world, int x, int y, int z) {
         return true;
+    }
+
+    @Override
+    public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
+        // same as vanilla logs, so the leaves around it can decay
+        int radius = 4;
+        if (world.checkChunksExist(
+                x - radius - 1,
+                y - radius - 1,
+                z - radius - 1,
+                x + radius + 1,
+                y + radius + 1,
+                z + radius + 1)) {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    for (int dz = -radius; dz <= radius; dz++) {
+                        Block leaves = world.getBlock(x + dx, y + dy, z + dz);
+                        if (leaves.isLeaves(world, x + dx, y + dy, z + dz)) {
+                            leaves.beginLeavesDecay(world, x + dx, y + dy, z + dz);
+                        }
+                    }
+                }
+            }
+        }
+        super.breakBlock(world, x, y, z, block, meta);
     }
 
     @Override
