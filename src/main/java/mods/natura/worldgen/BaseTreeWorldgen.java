@@ -224,14 +224,39 @@ public class BaseTreeWorldgen implements IWorldGenerator {
             if (PHNatura.generateThornvines && random.nextInt(PHNatura.thornSpawnRarity) == 0) {
                 ySpawn = 108;
                 for (int i = 0; i < 20; i++) {
-                    int vineMeta = random.nextInt(16);
+                    int preferredMeta = random.nextInt(16);
                     xSpawn = xPos + random.nextInt(16);
                     zSpawn = zPos + random.nextInt(16);
                     int size = random.nextInt(25) + 1;
                     int height = ySpawn - (random.nextInt(size) + random.nextInt(size) + random.nextInt(size));
+                    Block vine = NContent.thornVines;
+                    int hangingMeta = 0;
                     for (int yHeight = ySpawn; yHeight > height; yHeight--) {
-                        if (world.getBlock(xSpawn, yHeight, zSpawn) == Blocks.air)
-                            world.setBlock(xSpawn, yHeight, zSpawn, NContent.thornVines, vineMeta, 2);
+                        if (world.getBlock(xSpawn, yHeight, zSpawn) != Blocks.air) {
+                            hangingMeta = 0;
+                            continue;
+                        }
+
+                        int supportedMeta = hangingMeta;
+                        for (int side = 2; side <= 5; side++) {
+                            if (vine.canPlaceBlockOnSide(world, xSpawn, yHeight, zSpawn, side)) {
+                                supportedMeta |= vine.onBlockPlaced(world, xSpawn, yHeight, zSpawn, side, 0, 0, 0, 0);
+                            }
+                        }
+                        int vineMeta = preferredMeta & supportedMeta;
+                        if (vineMeta == 0) {
+                            vineMeta = supportedMeta;
+                        }
+                        if (vineMeta == 0 && yHeight - 1 > height
+                                && vine.canPlaceBlockOnSide(world, xSpawn, yHeight, zSpawn, 1)
+                                && world.getBlock(xSpawn, yHeight - 1, zSpawn) == Blocks.air) {
+                            vineMeta = preferredMeta == 0 ? 1 : preferredMeta;
+                        }
+                        if (vineMeta != 0 && world.setBlock(xSpawn, yHeight, zSpawn, vine, vineMeta, 2)) {
+                            hangingMeta = vineMeta;
+                        } else {
+                            hangingMeta = 0;
+                        }
                     }
                 }
             }
