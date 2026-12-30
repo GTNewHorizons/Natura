@@ -5,11 +5,10 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura NEI Compatibility", modsRequired = NEIPulse.modId)
+@Pulse(id = "Natura NEI Compatibility", modsRequired = Mods.ModIDs.NOT_ENOUGH_ITEMS)
 public class NEIPulse {
-
-    public static final String modId = "NotEnoughItems";
 
     @Handler
     public void init(FMLInitializationEvent evt) {

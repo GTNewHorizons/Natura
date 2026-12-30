@@ -25,6 +25,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.natura.common.NContent;
 import mods.natura.common.NaturaTab;
+import mods.natura.plugins.Mods;
 import mods.natura.worldgen.BloodTreeLargeGen;
 import mods.natura.worldgen.BushTreeGen;
 import mods.natura.worldgen.DarkwoodGen;
@@ -34,7 +35,7 @@ import mods.natura.worldgen.RedwoodTreeGen;
 import mods.natura.worldgen.SakuraTreeGen;
 import mods.natura.worldgen.WhiteTreeGen;
 
-@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = "gtnhlib")
+@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = Mods.ModIDs.GTNHLIB)
 public class NSaplingBlock extends BlockSapling implements IFlowerPottable {
 
     public IIcon[] icons;

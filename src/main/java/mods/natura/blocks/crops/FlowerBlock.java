@@ -13,8 +13,9 @@ import cpw.mods.fml.common.ObfuscationReflectionHelper;
 import cpw.mods.fml.common.Optional;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+import mods.natura.plugins.Mods;
 
-@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = "gtnhlib")
+@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = Mods.ModIDs.GTNHLIB)
 public class FlowerBlock extends BlockFlower implements IFlowerPottable {
 
     public FlowerBlock() {

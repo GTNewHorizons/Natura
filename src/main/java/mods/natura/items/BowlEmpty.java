@@ -1,6 +1,9 @@
 package mods.natura.items;
 
+import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -17,6 +20,15 @@ public class BowlEmpty extends Item {
 
     public BowlEmpty() {
         super();
+        setHasSubtypes(true);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public void getSubItems(Item item, CreativeTabs tab, List list) {
+        for (int i = 0; i < textureNames.length; i++) {
+            if (!textureNames[i].isEmpty()) list.add(new ItemStack(item, 1, i));
+        }
     }
 
     @SideOnly(Side.CLIENT)

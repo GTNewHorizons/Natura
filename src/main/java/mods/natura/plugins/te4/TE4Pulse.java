@@ -17,13 +17,12 @@ import mods.natura.blocks.trees.Planks;
 import mods.natura.common.NContent;
 import mods.natura.common.PHNatura;
 import mods.natura.items.blocks.NDoorItem;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura TE4 Compatibility", modsRequired = TE4Pulse.modId)
+@Pulse(id = "Natura TE4 Compatibility", modsRequired = Mods.ModIDs.THERMAL_EXPANSION)
 public class TE4Pulse {
 
     private List<String> list;
-
-    public static final String modId = "ThermalExpansion";
 
     public int findPlankForName(String name) {
         return list.indexOf(name);
@@ -45,7 +44,7 @@ public class TE4Pulse {
             toSend.setInteger("secondaryChance", chance);
         }
 
-        FMLInterModComms.sendMessage(modId, "SawmillRecipe", toSend);
+        FMLInterModComms.sendMessage(Mods.THERMAL_EXPANSION.ID, "SawmillRecipe", toSend);
     }
 
     public void createSawmillRecipe(int energy, ItemStack input, ItemStack primaryOutput) {
@@ -57,7 +56,7 @@ public class TE4Pulse {
                 2400,
                 new ItemStack(input, 1),
                 new ItemStack(NContent.planks, 2, findPlankForName(type)),
-                GameRegistry.findItemStack("ThermalExpansion", "sawdust", 1),
+                GameRegistry.findItemStack(Mods.THERMAL_EXPANSION.ID, "sawdust", 1),
                 100);
     }
 
@@ -70,7 +69,7 @@ public class TE4Pulse {
                 800,
                 new ItemStack(log, 1, meta),
                 new ItemStack(NContent.planks, 6, findPlankForName(type)),
-                GameRegistry.findItemStack("ThermalExpansion", "sawdust", 1),
+                GameRegistry.findItemStack(Mods.THERMAL_EXPANSION.ID, "sawdust", 1),
                 100);
     }
 

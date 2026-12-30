@@ -4,8 +4,9 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura FMP Compatibility", modsRequired = ForgeMultiPart.modId)
+@Pulse(id = "Natura FMP Compatibility", modsRequired = Mods.ModIDs.FORGE_MULTIPART)
 public class FMPPulse {
 
     @Handler

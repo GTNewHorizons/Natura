@@ -24,10 +24,11 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.natura.common.NContent;
 import mods.natura.common.NaturaTab;
+import mods.natura.plugins.Mods;
 import mods.natura.worldgen.RareTreeGen;
 import mods.natura.worldgen.WillowGen;
 
-@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = "gtnhlib")
+@Optional.Interface(iface = "com.gtnewhorizon.gtnhlib.api.IFlowerPottable", modid = Mods.ModIDs.GTNHLIB)
 public class OverworldSapling extends BlockSapling implements IFlowerPottable {
 
     public IIcon[] icons;

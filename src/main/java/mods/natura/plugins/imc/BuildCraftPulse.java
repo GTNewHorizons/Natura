@@ -9,11 +9,10 @@ import mantle.pulsar.pulse.Handler;
 import mantle.pulsar.pulse.Pulse;
 import mods.natura.common.NContent;
 import mods.natura.common.PHNatura;
+import mods.natura.plugins.Mods;
 
-@Pulse(id = "Natura BuildCraft Compatibility", modsRequired = BuildCraftPulse.modId)
+@Pulse(id = "Natura BuildCraft Compatibility", modsRequired = Mods.ModIDs.BUILDCRAFT_TRANSPORT)
 public class BuildCraftPulse {
-
-    public static final String modId = "BuildCraft|Transport";
 
     @Handler
     public void init(FMLInitializationEvent evt) {
@@ -31,6 +30,6 @@ public class BuildCraftPulse {
     }
 
     private void addFacade(Block b, int meta) {
-        FMLInterModComms.sendMessage("BuildCraft|Transport", "add-facade", new ItemStack(b, 1, meta));
+        FMLInterModComms.sendMessage(Mods.BUILDCRAFT_TRANSPORT.ID, "add-facade", new ItemStack(b, 1, meta));
     }
 }

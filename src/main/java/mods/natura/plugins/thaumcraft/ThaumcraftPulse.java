@@ -10,39 +10,48 @@ import mantle.pulsar.pulse.Pulse;
 import mods.natura.Natura;
 import mods.natura.common.NContent;
 import mods.natura.common.PHNatura;
+import mods.natura.items.BowlEmpty;
+import mods.natura.items.BowlStew;
+import mods.natura.plugins.Mods;
 import thaumcraft.api.ThaumcraftApi;
 import thaumcraft.api.aspects.Aspect;
 import thaumcraft.api.aspects.AspectList;
 
-@Pulse(id = "Natura Thaumcraft Compatibility", modsRequired = ThaumcraftPulse.modId)
+@Pulse(id = "Natura Thaumcraft Compatibility", modsRequired = Mods.ModIDs.THAUMCRAFT)
 public class ThaumcraftPulse {
-
-    public static final String modId = "Thaumcraft";
 
     @Handler
     public void init(FMLInitializationEvent evt) {
         if (PHNatura.enableBerryBushes) {
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 12));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 12));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 13));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 13));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 14));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 14));
             FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 15));
+                    .sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.berryBush, 1, 15));
         }
         if (PHNatura.enableNetherBerryBushes) {
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 12));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 13));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 14));
-            FMLInterModComms
-                    .sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.netherBerryBush, 1, 15));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 12));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 13));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 14));
+            FMLInterModComms.sendMessage(
+                    Mods.THAUMCRAFT.ID,
+                    "harvestClickableCrop",
+                    new ItemStack(NContent.netherBerryBush, 1, 15));
         }
-        FMLInterModComms.sendMessage("Thaumcraft", "harvestClickableCrop", new ItemStack(NContent.crops, 1, 8));
-        FMLInterModComms.sendMessage("Thaumcraft", "harvestStandardCrop", new ItemStack(NContent.crops, 1, 3));
+        FMLInterModComms.sendMessage(Mods.THAUMCRAFT.ID, "harvestClickableCrop", new ItemStack(NContent.crops, 1, 8));
+        FMLInterModComms.sendMessage(Mods.THAUMCRAFT.ID, "harvestStandardCrop", new ItemStack(NContent.crops, 1, 3));
     }
 
     @Handler
@@ -147,10 +156,29 @@ public class ThaumcraftPulse {
             glowStewTag.add(Aspect.LIFE, 4);
             glowStewTag.add(Aspect.LIGHT, 4);
 
-            for (int i = 0; i < 13; i++) {
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i), bowlStewTag);
-                ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlStew, 0, i + 13), glowStewTag);
+            ThaumcraftApi.registerObjectTag(
+                    new ItemStack(NContent.bowlStew, 0, BowlStew.getVanillaBowlStewMeta(BowlStew.MUSHROOM_STEW)),
+                    bowlStewTag);
+            ThaumcraftApi.registerObjectTag(
+                    new ItemStack(NContent.bowlStew, 0, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
+                    glowStewTag);
+            if (!Mods.DREAMCRAFT.isModLoaded()) {
+                for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
+                    if (BowlEmpty.textureNames[i].isEmpty()) continue;
+                    ThaumcraftApi.registerObjectTag(new ItemStack(NContent.bowlEmpty, 0, i), bowlEmptyTag);
+                    ThaumcraftApi.registerObjectTag(
+                            new ItemStack(
+                                    NContent.bowlStew,
+                                    0,
+                                    BowlStew.getWoodBowlStewMeta(BowlStew.MUSHROOM_STEW, i)),
+                            bowlStewTag);
+                    ThaumcraftApi.registerObjectTag(
+                            new ItemStack(
+                                    NContent.bowlStew,
+                                    0,
+                                    BowlStew.getWoodBowlStewMeta(BowlStew.GLOWSHROOM_STEW, i)),
+                            glowStewTag);
+                }
             }
 
             // Register other overworld saplings

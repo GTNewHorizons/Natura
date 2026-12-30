@@ -8,8 +8,6 @@ import mods.natura.common.NContent;
 
 public class ForgeMultiPart {
 
-    public static final String modId = "ForgeMultipart";
-
     public static void registerBlocks() {
         registerBlock(NContent.bloodwood);
         registerBlock(NContent.willow);

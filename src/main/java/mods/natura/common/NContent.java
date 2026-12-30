@@ -31,7 +31,6 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import cpw.mods.fml.common.IFuelHandler;
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.registry.EntityRegistry;
 import cpw.mods.fml.common.registry.GameRegistry;
 import mods.natura.Natura;
@@ -139,6 +138,7 @@ import mods.natura.items.tools.NaturaKama;
 import mods.natura.items.tools.NaturaPickaxe;
 import mods.natura.items.tools.NaturaShovel;
 import mods.natura.items.tools.NaturaSword;
+import mods.natura.plugins.Mods;
 import mods.natura.util.DispenserBehaviorSpawnEgg;
 import tconstruct.library.crafting.PatternBuilder;
 
@@ -779,8 +779,10 @@ public class NContent implements IFuelHandler {
         GameRegistry.registerItem(potashApple, "Natura.netherfood");
         bowlStew = new BowlStew().setUnlocalizedName("natura.stewbowl");
         GameRegistry.registerItem(bowlStew, "natura.stewbowl");
-        bowlEmpty = new BowlEmpty().setUnlocalizedName("natura.emptybowl");
-        GameRegistry.registerItem(bowlEmpty, "natura.emptybowl");
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
+            bowlEmpty = new BowlEmpty().setUnlocalizedName("natura.emptybowl");
+            GameRegistry.registerItem(bowlEmpty, "natura.emptybowl");
+        }
         if (PHNatura.enableFlintAndBlaze) {
             flintAndBlaze = new FlintAndBlaze().setUnlocalizedName("flintandblaze")
                     .setTextureName("natura:flint_and_blaze");
@@ -1060,7 +1062,7 @@ public class NContent implements IFuelHandler {
         // Clouds
         GameRegistry.addRecipe(stackSingleCharcoal, "ccc", "ccc", "ccc", 'c', new ItemStack(cloud, 1, 2));
         GameRegistry.addRecipe(new ItemStack(plantItem, 1, 4), "cc", "cc", 'c', new ItemStack(cloud, 1, 3));
-        if (!Loader.isModLoaded("dreamcraft")) {
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
             GameRegistry.addRecipe(
                     new ShapedOreRecipe(new ItemStack(Items.gunpowder, 1, 0), "cc", "cc", 'c', "dustSulfur"));
         }
@@ -1450,44 +1452,49 @@ public class NContent implements IFuelHandler {
         }
 
         // Nether items
-        addShapelessRecipeFirst(
-                recipes,
-                new ItemStack(bowlStew, 1, 0),
-                new ItemStack(Blocks.brown_mushroom),
-                new ItemStack(Blocks.red_mushroom),
-                new ItemStack(Items.bowl));
         GameRegistry.addRecipe(
                 new ShapelessOreRecipe(
-                        new ItemStack(bowlStew, 1, 14),
+                        new ItemStack(bowlStew, 1, BowlStew.getVanillaBowlStewMeta(BowlStew.GLOWSHROOM_STEW)),
                         new ItemStack(glowshroom, 1, 0),
                         new ItemStack(glowshroom, 1, 1),
                         new ItemStack(glowshroom, 1, 2),
-                        "bowlWood"));
-        for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
-            if (!(BowlEmpty.textureNames[i].equals(""))) {
-                if (FluidRegistry.isFluidRegistered("mushroomsoup")) FluidContainerRegistry.registerFluidContainer(
-                        FluidRegistry.getFluid("mushroomsoup"),
-                        new ItemStack(this.bowlStew, 1, i));
-                addShapedRecipeFirst(
-                        recipes,
-                        new ItemStack(bowlEmpty, 4, i),
-                        "# #",
-                        " # ",
-                        '#',
-                        new ItemStack(planks, 1, i));
-                GameRegistry.addRecipe(
-                        new ShapelessOreRecipe(
-                                new ItemStack(bowlStew, 1, i + 1),
-                                "bowlWood",
-                                new ItemStack(Blocks.brown_mushroom),
-                                new ItemStack(Blocks.red_mushroom_block)));
-                GameRegistry.addRecipe(
-                        new ShapelessOreRecipe(
-                                new ItemStack(bowlStew, 1, i + 15),
-                                "bowlWood",
-                                new ItemStack(glowshroom, 1, 0),
-                                new ItemStack(glowshroom, 1, 1),
-                                new ItemStack(glowshroom, 1, 2)));
+                        new ItemStack(Items.bowl)));
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
+            for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
+                if (!(BowlEmpty.textureNames[i].equals(""))) {
+                    final ItemStack woodBowl = new ItemStack(bowlEmpty, 1, i);
+                    final ItemStack woodBowlMushroomStew = new ItemStack(
+                            bowlStew,
+                            1,
+                            BowlStew.getWoodBowlStewMeta(BowlStew.MUSHROOM_STEW, i));
+                    if (FluidRegistry.isFluidRegistered("mushroomsoup")) FluidContainerRegistry.registerFluidContainer(
+                            FluidRegistry.getFluid("mushroomsoup"),
+                            woodBowlMushroomStew,
+                            woodBowl);
+                    addShapedRecipeFirst(
+                            recipes,
+                            new ItemStack(bowlEmpty, 4, i),
+                            "# #",
+                            " # ",
+                            '#',
+                            new ItemStack(planks, 1, i));
+                    GameRegistry.addRecipe(
+                            new ShapelessOreRecipe(
+                                    woodBowlMushroomStew,
+                                    new ItemStack(Blocks.brown_mushroom),
+                                    new ItemStack(Blocks.red_mushroom),
+                                    woodBowl));
+                    GameRegistry.addRecipe(
+                            new ShapelessOreRecipe(
+                                    new ItemStack(
+                                            bowlStew,
+                                            1,
+                                            BowlStew.getWoodBowlStewMeta(BowlStew.GLOWSHROOM_STEW, i)),
+                                    new ItemStack(glowshroom, 1, 0),
+                                    new ItemStack(glowshroom, 1, 1),
+                                    new ItemStack(glowshroom, 1, 2),
+                                    woodBowl));
+                }
             }
         }
 
@@ -1780,7 +1787,7 @@ public class NContent implements IFuelHandler {
 
         // Wooden Planks
 
-        if (!Loader.isModLoaded("ExtraTiC")) {
+        if (!Mods.EXTRA_TIC.isModLoaded()) {
             // Wooden Planks
             for (int i = 0; i < Planks.textureNames.length; i++) {
                 OreDictionary.registerOre("plankWood", new ItemStack(planks, 1, i));
@@ -1961,7 +1968,12 @@ public class NContent implements IFuelHandler {
         }
 
         // Nether items
-        OreDictionary.registerOre("bowlWood", new ItemStack(bowlEmpty, 1, 0));
+        if (!Mods.DREAMCRAFT.isModLoaded()) {
+            for (int i = 0; i < BowlEmpty.textureNames.length; i++) {
+                if (!BowlEmpty.textureNames[i].isEmpty())
+                    OreDictionary.registerOre("bowlWood", new ItemStack(bowlEmpty, 1, i));
+            }
+        }
     }
 
     public void createEntities() {
